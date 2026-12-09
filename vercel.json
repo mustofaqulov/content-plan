@@ -1,0 +1,9 @@
+{
+  "cleanUrls": true,
+  "redirects": [
+    { "source": "/api/_:file*", "destination": "/", "permanent": false }
+  ],
+  "rewrites": [
+    { "source": "/:page(kalendar|doska|jadval|karusel|stories|kampaniya|auditoriya|savollar)", "destination": "/api/plan" }
+  ]
+}
