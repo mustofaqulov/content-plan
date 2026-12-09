@@ -15,7 +15,7 @@ Hech qanday build yoki `npm install` kerak emas.
 
 1. [vercel.com/new](https://vercel.com/new) sahifasida shu repozitoriyni **Import** qiling. Framework: **Other**, boshqa sozlama kerak emas. **Deploy** tugmasini bosing.
 2. Loyiha ichida **Storage → Create Database → Upstash (Redis)** ni tanlang, bepul tarifni oling va shu loyihaga ulang. Vercel `KV_REST_API_URL` va `KV_REST_API_TOKEN` o'zgaruvchilarini o'zi qo'shadi.
-3. **Settings → Environment Variables** bo'limida `TEAM_PASSWORD` qo'shing: jamoa uchun parol.
+3. **Settings → Environment Variables** bo'limida ikkita o'zgaruvchi qo'shing: `TEAM_USER` (login) va `TEAM_PASSWORD` (parol). Login va parolni jamoaga alohida ayting, ularni repoga yozmang.
 4. **Deployments → Redeploy** qiling.
 
 2–4-qadamlarsiz sahifa ochiladi, lekin faqat ko'rish uchun ishlaydi.

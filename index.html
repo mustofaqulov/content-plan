@@ -558,14 +558,14 @@ function startWeb(){
   let who=LS.get("owa_name"),key=LS.get("owa_key"),configured=true;
   const auth=$("auth");
   const drawAuth=()=>{auth.hidden=!configured;if(!configured)return;
-    auth.innerHTML=who&&key?`<span>Siz: <b></b></span><button type="button" class="lk" id="out">Chiqish</button>`:`<span>Holatni o'zgartirish uchun kiring:</span><input id="an" placeholder="Ismingiz" autocomplete="name" required><input id="ak" type="password" placeholder="Jamoa paroli" autocomplete="current-password" required><button>Kirish</button>`;
+    auth.innerHTML=who&&key?`<span>Siz: <b></b></span><button type="button" class="lk" id="out">Chiqish</button>`:`<span>Holatni o'zgartirish uchun kiring:</span><input id="an" placeholder="Login" autocomplete="username" autocapitalize="none" required><input id="ak" type="password" placeholder="Jamoa paroli" autocomplete="current-password" required><button>Kirish</button>`;
     const b=auth.querySelector("b");if(b)b.textContent=who;};
   auth.addEventListener("submit",e=>{e.preventDefault();who=$("an").value.trim().slice(0,60);key=$("ak").value;if(!who||!key)return;LS.set("owa_name",who);LS.set("owa_key",key);canWrite=true;note("");drawAuth();renderAll()});
   auth.addEventListener("click",e=>{if(e.target.id!=="out")return;who=key="";LS.set("owa_name","");LS.set("owa_key","");canWrite=false;drawAuth();renderAll()});
   USER={id:async()=>who,can:async()=>!!key};
-  DB={doc:path=>({set:async doc=>{const r=await fetch("/api/status",{method:"POST",headers:{"Content-Type":"application/json","x-team-key":key},body:JSON.stringify({id:path.split("/")[1],doc})});
-    if(r.status===401||r.status===403){key="";LS.set("owa_key","");drawAuth();throw {code:"invalid_argument"}}if(!r.ok)throw {code:"unavailable"}}})};
-  NEED="Holatni o'zgartirish uchun sahifa tepasida ismingiz va jamoa parolini kiriting.";
+  DB={doc:path=>({set:async doc=>{const r=await fetch("/api/status",{method:"POST",headers:{"Content-Type":"application/json","x-team-key":key,"x-team-user":encodeURIComponent(who||"")},body:JSON.stringify({id:path.split("/")[1],doc})});
+    if(r.status===401||r.status===403){key="";LS.set("owa_key","");drawAuth();setTimeout(()=>{note(r.status===401?"Login yoki parol noto'g'ri. Tepada qaytadan kiring.":"Saytda parol hali sozlanmagan (TEAM_PASSWORD).");onNeed&&onNeed()},0);throw {code:"invalid_argument"}}if(!r.ok)throw {code:"unavailable"}}})};
+  NEED="Holatni o'zgartirish uchun sahifa tepasida login va parolni kiriting.";
   onNeed=()=>{if(!configured)return;auth.scrollIntoView({behavior:"smooth",block:"center"});setTimeout(()=>{const i=$("an");if(i)i.focus({preventScroll:true})},450)};
   canWrite=!!(who&&key);drawAuth();
   let busyNow=0;const pull=async()=>{if(document.hidden||busyNow)return;busyNow=1;
