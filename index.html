@@ -28,16 +28,19 @@ h2{font-size:clamp(26px,2.6vw,34px);font-weight:800;text-transform:uppercase;mar
 .sub{color:var(--mute);max-width:64ch;margin:0}
 
 /* first screen */
-.sheet{display:grid;grid-template-columns:300px minmax(0,1fr);gap:clamp(24px,3vw,48px);align-items:start}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-transform:uppercase;margin-bottom:22px}
-.lead{margin:14px 0 22px;color:var(--mute);font-size:15px}
-.key{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;font-size:14px;margin-bottom:22px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.4vw,32px)}
+.side{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.85fr);gap:24px clamp(24px,3vw,48px);align-items:center;padding-bottom:clamp(20px,2.4vw,32px);border-bottom:1.5px solid var(--line)}
+.side .lg .key,.side .lg .pills{margin-bottom:0}
+.side .lg{display:grid;gap:16px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:18px;text-transform:uppercase;margin-bottom:16px}
+.lead{margin:12px 0 0;color:var(--mute);font-size:15px;max-width:46ch}
+.key{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 10px;font-size:14px;margin-bottom:22px}
 .key span{display:flex;align-items:center;gap:8px}
-.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:22px}
-.pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 10px;text-align:center;font-size:14px;font-weight:500;color:var(--dk)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}.pills .pill{flex:1 1 auto}
+.pill{border:1.5px solid var(--line);border-radius:999px;padding:6px 8px;text-align:center;font-size:14px;font-weight:500;color:var(--dk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .notes{border:1.5px solid var(--line);border-radius:22px;padding:16px 18px;background:var(--card)}
-.notes h3{text-align:center;font-size:17px;font-weight:800;text-transform:uppercase;margin-bottom:12px}
-.notes ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
+.notes h3{font-size:17px;font-weight:800;text-transform:uppercase;margin-bottom:12px}
+.notes ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px;font-size:15px}
 .notes li{display:flex;align-items:center;gap:10px}
 .notes li b{font-variant-numeric:tabular-nums}
 .ck{width:22px;height:22px;border:1.5px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;transition:background .25s,color .25s}
@@ -211,9 +214,9 @@ tr.pop td{animation:flash 1.2s ease-out}
 .col.over{transform:scale(1.015)}
 }
 
-@media(max-width:1000px){.sheet{grid-template-columns:minmax(0,1fr)}.side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 32px}.side>.brand,.side>h1,.side>.lead{grid-column:1/-1}.kgrid{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}.kcol{border-right:0;border-bottom:1.5px solid var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1000px){.side{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.side>.ttl{grid-column:1/-1}.kgrid{grid-template-columns:repeat(auto-fit,minmax(13em,1fr))}.kcol{border-right:0;border-bottom:1.5px solid var(--line)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:800px){.board{grid-template-columns:minmax(0,1fr)}.list{height:auto;max-height:360px}}
-@media(max-width:700px){.side{display:block}.lead{margin-bottom:16px}.key{grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;gap:10px 6px;margin-bottom:14px}.key .ico{width:17px;height:17px}.pills{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:14px}.pill{font-size:13px;padding:4px 6px}.notes{padding:12px 14px}.notes h3{display:none}.notes ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
+@media(max-width:700px){.side{grid-template-columns:minmax(0,1fr);gap:16px}.lead{margin-bottom:0}.key{grid-template-columns:repeat(3,minmax(0,1fr));font-size:13px;gap:10px 6px;margin-bottom:14px}.key .ico{width:17px;height:17px}.pills{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:0}.pill{font-size:13px;padding:4px 6px}.notes{padding:12px 14px}.notes h3{display:none}.notes ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;font-size:14px}
 .cal{grid-template-columns:minmax(0,1fr);border-radius:20px}.dow,.day.blank,.day.off{display:none}.day{border-right:0;min-height:0;display:grid;grid-template-columns:4.6em minmax(0,1fr);align-items:start;gap:10px}.cal>.day:nth-last-child(-n+7){border-bottom:1.5px solid var(--line)}.cal>.day:last-of-type{border-bottom:0}.dn{flex-direction:column;align-items:flex-start;gap:2px}.dn .w{display:inline;font-size:13px;color:var(--mute)}.chip{text-align:left}.checks{columns:1}.units{grid-template-columns:repeat(12,minmax(0,1fr))}.hp{padding:8px 22px}}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--mute);flex:none}.stack tr.wk{border-bottom:1.5px solid var(--line);padding-block:18px 4px}.stack tr.wk td{display:block;padding:0}.stack tr.wk td::before{content:none}}
 </style>
@@ -232,10 +235,13 @@ tr.pop td{animation:flash 1.2s ease-out}
 
 <section class="band" id="kalendar">
   <div class="wrap sheet">
-    <aside class="side">
+    <header class="side">
+      <div class="ttl">
       <div class="brand"><svg class="ico" style="stroke-width:3"><use href="#i-star8"/></svg>Open Web Academy</div>
       <h1>Kontent reja kalendari</h1>
       <p class="lead">Dekabr 2026: 15 karusel, 10 dumaloq video va 60 Stories. 25 postdan 16 tasi sotuvga, 9 tasi ma'lumotga.</p>
+      </div>
+      <div class="lg">
       <div class="key">
         <span><svg class="ico"><use href="#i-edu"/></svg>Ma'lumot</span>
         <span><svg class="ico"><use href="#i-promo"/></svg>Sotuv</span>
@@ -250,12 +256,13 @@ tr.pop td{animation:flash 1.2s ease-out}
         <span class="pill" style="background:var(--p)">Stories</span>
         <span class="pill" style="background:var(--y)">Bayram</span>
       </div>
+      </div>
       <div class="notes">
         <h3>Holat</h3>
         <ul id="prog"></ul>
         <div class="pbar" id="pbar"></div>
       </div>
-    </aside>
+    </header>
     <div>
       <div class="heads"><span class="hp">Dekabr</span><span class="hp">2026</span></div>
       <div class="cal" id="cal"></div>
